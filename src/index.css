@@ -1,0 +1,98 @@
+﻿@import "tailwindcss";
+
+@property --pulse-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes pulse-stroll {
+  to {
+    --pulse-angle: 360deg;
+  }
+}
+
+@keyframes pulse-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.08);
+  }
+}
+
+@keyframes pulse-mist {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.pulse-orb {
+  animation: pulse-float 11s ease-in-out infinite;
+}
+
+.pulse-mist {
+  animation: pulse-mist 6s ease-in-out infinite;
+}
+
+/* Classy Border Modes */
+.pulse-border-none {
+  border: 1px solid transparent !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.48);
+}
+
+.pulse-border-hairline {
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.pulse-border-neon {
+  border: 1.5px solid var(--pulse-primary) !important;
+  box-shadow: 0 0 16px var(--pulse-glow), inset 0 0 10px var(--pulse-glow);
+}
+
+.pulse-border-strolling {
+  position: relative;
+  border: 1.5px solid transparent !important;
+  background-clip: padding-box;
+}
+
+.pulse-border-strolling::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--pulse-angle),
+    var(--pulse-primary),
+    transparent 26%,
+    var(--pulse-secondary),
+    transparent 64%,
+    var(--pulse-primary)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: pulse-stroll 3.8s linear infinite;
+  pointer-events: none;
+}
+
+/* Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}

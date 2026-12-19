@@ -1,0 +1,6 @@
+release
+electron
+node_modules
+dist
+.git
+*.exe

@@ -1,0 +1,16 @@
+{
+  "name": "Pulse — Hi-Fi Music & Video Player",
+  "short_name": "Pulse",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#22d3ee",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%23090c14' stroke='%2322d3ee' stroke-width='3'/%3E%3Cpath d='M15 33h6l4.5-15 6 28 6-23 4 14 3-4H49' fill='none' stroke='%23a855f7' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
